@@ -1,0 +1,43 @@
+﻿@model IEnumerable<LojaVirtual.Models.ViewModels.ProdutosPorClienteVM>
+@{
+    ViewData["Title"] = "Produtos por Cliente";
+}
+
+<h2>Produtos por Cliente</h2>
+<hr />
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Cliente</th>
+            <th>Produtos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.Cliente</td>
+                <td>
+                    @if (row.Produtos != null && row.Produtos.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var nome in row.Produtos)
+                            {
+                                <li>@nome</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Sem produtos</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</p>

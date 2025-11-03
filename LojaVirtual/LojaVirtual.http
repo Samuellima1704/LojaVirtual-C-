@@ -1,0 +1,6 @@
+@LojaVirtual_HostAddress = http://localhost:5272
+
+GET {{LojaVirtual_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
